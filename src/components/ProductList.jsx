@@ -1,23 +1,25 @@
-export default function ProductList({ productos, alEditar, alEliminar }) {
-  if (productos.length === 0) {
-    return <p>No hay productos</p>;
-  }
-
+export default function ProductList({ alEditar, alEliminar }) {
+  let productosStorage = JSON.parse(localStorage.getItem('productos')) ?? []
   return (
     <ul>
-      {productos.map((product) => (
-        <li key={product.id}>
-          {product.name} - ${product.price} - {product.stock}
+     
+        <li key={productosStorage.id}>
+          Nombre:{productosStorage.nombre}<br />
+          Descripcion:{productosStorage.descripcion}<br />
+          Categoría: {productosStorage.categoria}<br />
+          Precio: ${productosStorage.precio} <br />
+          Stock: {productosStorage.stock}
+          <br />
 
-          <button onClick={() => alEditar(product)}>
+          <button onClick={() => alEditar(productosStorage)}>
             Editar
           </button>
 
-          <button onClick={() => alEliminar(product.id)}>
+          <button onClick={() => alEliminar(productosStorage)}>
             Eliminar
           </button>
         </li>
-      ))}
+      
     </ul>
   );
 }

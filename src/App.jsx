@@ -6,14 +6,14 @@ export default function App() {
   const [productos, setProductos] = useState([]);
   const [productoActual, setproductoActual] = useState(null);
 
-  function guardarProducto(product) {
+  function guardarProducto(producto) {
     let nuevosProductos = [];
 
     if (productoActual !== null) {
       nuevosProductos = productos.map((p) => {
         if (p.id === productoActual.id) {
           return {
-            ...product,
+            ...producto,
             id: p.id,
           };
         }
@@ -24,7 +24,7 @@ export default function App() {
       nuevosProductos = [
         ...productos,
         {
-          ...product,
+          ...producto,
           id: Date.now(),
         },
       ];
@@ -34,12 +34,11 @@ export default function App() {
   }
 
   function editarProducto(product) {
-    setproductoActual(product);
+     setproductoActual(product);
   }
 
-  function eliminarProducto(id) {
-    const newProducts = productos.filter((p) => p.id !== id);
-    setProductos(newProducts);
+  function eliminarProducto() {
+    localStorage.removeItem('productos')
   }
 
   return (

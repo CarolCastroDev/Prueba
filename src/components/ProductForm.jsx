@@ -1,34 +1,60 @@
 import { useState, useEffect } from "react";
 
 export default function ProductForm({ alGuardar, productoActual }) {
-  const [name, setName] = useState("");
-  const [price, setPrice] = useState("");
+  const [nombre, setNombre] = useState("");
+  const [descripcion, setDescripcion] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const [precio, setPrecio] = useState("");
   const [stock, setStock] = useState("");
 
   useEffect(() => {
     if (productoActual) {
-      setName(productoActual.name);
-      setPrice(productoActual.price);
+      setNombre(productoActual.nombre);
+      setDescripcion(productoActual.descripcion);
+      setCategoria(productoActual.categoria);
+      setPrecio(productoActual.precio);
       setStock(productoActual.stock);
     }
   }, [productoActual]);
 
   function enviar(e) {
+
+
     e.preventDefault();
 
-    if (name === "" || price === "" || stock === "") {
-      alert("Completa los campos");
+    if (
+      nombre === "" ||
+      descripcion === "" ||
+      categoria === "" ||
+      precio === "" ||
+      stock === ""
+    ) {
+      alert("Completa todos los campos");
       return;
     }
 
+    localStorage.setItem('productos', JSON.stringify({
+      'nombre': nombre,
+      'descripcion': descripcion,
+      'categoria':categoria,
+      'precio': precio,
+      'stock': stock,
+    }))
+   
+    
+
     alGuardar({
-      name: name,
-      price: price,
-      stock: stock,
+      nombre,
+      descripcion,
+      categoria,
+      precio,
+      stock,
     });
- 
-    setName("");
-    setPrice("");
+
+    setNombre("");
+    setDescripcion("");
+    setCategoria("");
+    setPrecio("");
     setStock("");
   }
 
@@ -36,16 +62,30 @@ export default function ProductForm({ alGuardar, productoActual }) {
     <form onSubmit={enviar}>
       <input
         type="text"
-        placeholder="Nombre del producto"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
+        placeholder="Nombre"
+        value={nombre}
+        onChange={(e) => setNombre(e.target.value)}
+      />
+
+      <input
+        type="text"
+        placeholder="Descripción"
+        value={descripcion}
+        onChange={(e) => setDescripcion(e.target.value)}
+      />
+
+      <input
+        type="text"
+        placeholder="Categoría"
+        value={categoria}
+        onChange={(e) => setCategoria(e.target.value)}
       />
 
       <input
         type="number"
         placeholder="Precio"
-        value={price}
-        onChange={(e) => setPrice(e.target.value)}
+        value={precio}
+        onChange={(e) => setPrecio(e.target.value)}
       />
 
       <input
@@ -55,9 +95,7 @@ export default function ProductForm({ alGuardar, productoActual }) {
         onChange={(e) => setStock(e.target.value)}
       />
 
-      <button type="submit">
-        Guardar
-      </button>
+      <button type="submit">Guardar</button>
     </form>
   );
 }
